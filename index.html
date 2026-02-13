@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Valentine</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', cursive, sans-serif;
+}
+
+html, body{
+  height:100%;
+  overflow:hidden;
+  touch-action:none;
+}
+
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ffd6e8,#ffe9f3,#fff0f7);
+  position:fixed;
+  width:100%;
+}
+
+/* Falling Hearts */
+.heart{
+  position:absolute;
+  top:-50px;
+  font-size:18px;
+  animation: fall linear infinite;
+  opacity:0.8;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  0%{transform: translateY(-50px) rotate(0deg); opacity:0;}
+  10%{opacity:1;}
+  100%{transform: translateY(110vh) rotate(360deg); opacity:0;}
+}
+
+/* Page System */
+.page{
+  display:none;
+  width:100%;
+  height:100%;
+  justify-content:center;
+  align-items:center;
+}
+
+.active{
+  display:flex;
+}
+
+/* Card umum */
+.card{
+  background: rgba(255,255,255,0.96);
+  padding:35px 30px;
+  border-radius:24px;
+  box-shadow: 0 12px 40px rgba(255, 182, 193, 0.35);
+  text-align:center;
+  width:340px;
+  backdrop-filter: blur(8px);
+}
+
+/* ===== PAGE 1 ===== */
+.top-hearts{
+  display: block;
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 6px;
+  color: #ff4d6d;
+  margin-top: -10px;  /* naik dikit tanpa hilang */
+  margin-bottom: 10px;
+}
+
+.title{
+  font-size:28px;
+  color:#d6336c;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:14px;
+  color:#888;
+  margin-bottom:25px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+button{
+  border:none;
+  padding:11px 28px;
+  border-radius:30px;
+  font-size:14px;
+  cursor:pointer;
+  transition:0.25s;
+}
+
+.yes{
+  background: linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  box-shadow:0 6px 18px rgba(255,77,109,0.4);
+}
+
+.no{
+  background:white;
+  color:#999;
+  border:1px solid #eee;
+}
+
+.no-text{
+  margin-top:15px;
+  font-size:16px;
+  color:#ff4d6d;
+  opacity:0;
+  transition:0.3s;
+}
+
+/* ===== PAGE 2 (MIRIP FOTO) ===== */
+.party{
+  font-size:28px;
+  margin-bottom:8px;
+}
+
+.yeay{
+  font-size:24px;
+  color:#d6336c;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.big-heart{
+  font-size:26px;
+  margin:10px 0 15px;
+}
+
+.inner-box{
+  background:#fff7fa;
+  padding:20px;
+  border-radius:18px;
+  margin-bottom:20px;
+  box-shadow: inset 0 2px 10px rgba(255,192,203,0.2);
+}
+
+.small-text{
+  font-size:13px;
+  color:#888;
+  margin-bottom:6px;
+}
+
+.valentine-text{
+  font-size:24px;
+  color:#ff4d6d;
+  font-weight:600;
+}
+
+.btn-lanjut{
+  background: linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  padding:12px 26px;
+  border-radius:30px;
+  box-shadow:0 6px 18px rgba(255,77,109,0.4);
+}
+
+.btn-ulangi{
+  background:white;
+  color:#ff4d6d;
+  border:1px solid #ffd1dc;
+  padding:12px 20px;
+  border-radius:30px;
+}
+
+/* Page 3 simple */
+@keyframes floatGift{
+  0%{transform: translateY(0);}
+  50%{transform: translateY(-8px);}
+  100%{transform: translateY(0);}
+}
+.hadiah-text{
+  color:#ff6b9a;
+  font-weight:600;
+  font-size:24px;
+}
+
+/* ===== PAGE 4 (PERSIS FOTO) ===== */
+.page4-title{
+  font-size:26px;
+  color:#d94f7d;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.page4-sub{
+  font-size:13px;
+  color:#888;
+  margin-bottom:18px;
+  line-height:1.5;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:12px;
+  justify-items:center;
+  margin-bottom:20px;
+}
+
+.gallery img{
+  width:110px;
+  height:110px;
+  object-fit:cover;
+  border-radius:16px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+
+.btn-next4{
+  background: linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  padding:12px 26px;
+  border-radius:30px;
+  font-size:14px;
+  box-shadow:0 6px 18px rgba(255,77,109,0.4);
+}
+
+/* ===== PAGE 5 ENVELOPE (SURAT) ===== */
+.envelope-wrapper{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+
+.envelope{
+  position:relative;
+  width:170px;
+  height:120px;
+  cursor:pointer;
+  transition:0.4s ease;
+}
+
+.envelope-body{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#fff;
+  border-radius:6px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.1);
+  z-index:1;
+}
+
+/* Flap (tutup surat) */
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:60px;
+  background:linear-gradient(135deg,#ff6b9a,#ff4d6d);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin:top;
+  transition:0.6s ease;
+  z-index:3;
+}
+
+/* Surat di dalam */
+.letter{
+  position:absolute;
+  top:20px;
+  left:10px;
+  width:150px;
+  height:100px;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+  padding:12px;
+  text-align:center;
+  font-size:13px;
+  color:#d6336c;
+  transform:translateY(40px);
+  opacity:0;
+  transition:0.6s ease;
+  z-index:2;
+}
+
+/* Saat terbuka */
+.open .flap{
+  transform:rotateX(180deg);
+}
+
+.open .letter{
+  transform:translateY(-70px);
+  opacity:1;
+}
+
+.tap-text{
+  color:#d94f7d;
+  font-size:14px;
+  opacity:0.9;
+}
+
+/* ===== PAGE 6 FINAL CARD ===== */
+.page6-card{
+  background: rgba(255,255,255,0.96);
+  padding:30px 25px;
+  border-radius:26px;
+  box-shadow: 0 15px 45px rgba(255, 182, 193, 0.35);
+  text-align:center;
+  width:340px;
+  backdrop-filter: blur(8px);
+  position:relative;
+}
+
+.page6-hearts{
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.page6-title{
+  font-size:26px;
+  color:#d94f7d;
+  font-weight:600;
+  margin-bottom:18px;
+  font-family:'Segoe UI', cursive, sans-serif;
+}
+
+.message-box{
+  background:#fff7fa;
+  padding:18px;
+  border-radius:18px;
+  font-size:14px;
+  color:#555;
+  line-height:1.6;
+  box-shadow: inset 0 3px 12px rgba(255,192,203,0.25);
+  margin-bottom:20px;
+}
+
+.page6-buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+
+.btn-restart{
+  background:#f1f1f1;
+  color:#555;
+  padding:11px 22px;
+  border-radius:28px;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.btn-copy{
+  background: linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  padding:11px 22px;
+  border-radius:28px;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+  box-shadow:0 6px 18px rgba(255,77,109,0.4);
+}
+</style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div>
+    <div class="top-hearts">💗 💖 💕</div>
+    <div class="card">
+      <div class="title">Will you be my Valentine?</div>
+      <div class="subtitle">Please say yes</div>
+      <div class="buttons">
+        <button class="yes" onclick="goToPage2()">YES</button>
+        <button class="no" onclick="showNoText()">NO</button>
+      </div>
+      <div class="no-text" id="noText">
+        eitsss gabisaaa yaaa🤭🤭😝
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 (MIRIP FOTO) -->
+<div class="page" id="page2">
+  <div class="card">
+    <div class="party">🎉</div>
+    <div class="yeay">YEAAAY! Kamu Beneran Mau</div>
+    <div class="big-heart">❤️</div>
+
+    <div class="inner-box">
+      <div class="small-text">Mulai dari sekarang kamu resmi jadi...</div>
+      <div class="valentine-text">💗 My Valentine 💗</div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-lanjut" onclick="goToPage3()">Lanjut</button>
+      <button class="btn-ulangi" onclick="backToPage1()">Ulangi pertanyaan</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page page3" id="page3">
+  <div class="card">
+    <p class="hadiah-text">Ini hadiah spesial buat kamu</p>
+
+    <!-- IMAGE BOUQUET (bisa kamu ganti link gambarnya) -->
+    <img 
+      src="https://pngimg.com/d/bouquet_PNG27.png" 
+      style="width:180px; margin:15px 0 20px; animation: floatGift 3s ease-in-out infinite;"
+    >
+
+    <!-- Tulisan muncul di atas tombol -->
+    <div id="giftText" 
+         style="min-height:24px; color:#ff4d6d; font-weight:600; margin-bottom:10px;">
+    </div>
+
+    <div class="buttons">
+      <button class="btn-lanjut" id="giftBtn" onclick="claimGift()">
+        Terima hadiahnya
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 (MIRIP FOTO PERSIS) -->
+<div class="page" id="page4">
+  <div class="card">
+    <div class="page4-title">My Beautiful You</div>
+
+    <div class="page4-sub">
+      Sejak kamu hadir, hal sederhana pun terasa istimewa.<br>
+      Happy Valentine, my favorite person 💕
+    </div>
+
+    <div class="gallery">
+      <!-- GANTI GAMBAR SESUAI FOTO YANG KAMU MAU -->
+      <img src="images/foto1.png">
+      <img src="images/foto2.png">
+      <img src="images/foto3.png">
+      <img src="images/foto4.png">
+    </div>
+
+    <button class="btn-next4" onclick="goToPage5()">
+      Satu halaman lagi..
+    </button>
+  </div>
+</div>
+
+<!-- PAGE 5 (SURAT ANIMASI) -->
+<div class="page" id="page5">
+  <div class="envelope-wrapper">
+    
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="flap"></div>
+      <div class="envelope-body"></div>
+
+      <!-- Surat yang keluar -->
+      <div class="letter" id="letter" onclick="goToPage6(event)">
+        <b>Untuk Kamu 💗</b><br><br>
+        Terima kasih sudah hadir<br>
+        dan jadi bagian paling indah<br>
+        di hidupku ✨
+      </div>
+    </div>
+
+    <div class="tap-text">Tap untuk membuka</div>
+
+  </div>
+</div>
+
+<!-- PAGE 6 (FINAL - PERSIS FOTO) -->
+<div class="page" id="page6">
+  <div class="page6-card">
+
+    <div class="page6-hearts">💖 💕 💗</div>
+
+    <div class="page6-title">
+      Happy Valentine, My Love
+    </div>
+
+    <div class="message-box" id="valentineMessage">
+      ✨ maaciii yaa sayangg, sudaaah hadirrr dalamnn hidupkuu dan membuaatt harikuuu terasaaaa lebihhh berikk.
+kamuu adalaaa alasann senyummm ituuu mudahhh munculll.
+terima kasihhh jugaaa karenaaa selaluuu sabarrr samaaa akuuu, dan maaffff kalooo akuu seringgg bikinng kamuu marahhh atauuu badmoooddd.
+semogaaa hari-harimuuuu selaluuu dipenuhiii kehangattannn dan kebahagiaannn, sayanggg.
+akuuu selaluuu adaaa untukmuu, mendukungggmuuu, dann inginn melihatmuu bahagiaaa, karenaa kebahagiaanmmuuuu sangattt berartiii buatkkuuu.. Happy Valentine Cantikkk 💗
+    </div>
+
+    <div class="page6-buttons">
+      <button class="btn-restart" onclick="restartAll()">Restart</button>
+      <button class="btn-copy" onclick="copyMessage()">Copy Message</button>
+    </div>
+
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+<script>
+// Falling hearts
+const container = document.getElementById("hearts-container");
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = ["💗","💖","💕","💘","❤️"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (3 + Math.random()*4) + "s";
+  heart.style.fontSize = (14 + Math.random()*10) + "px";
+  container.appendChild(heart);
+  setTimeout(()=> heart.remove(),8000);
+}
+setInterval(createHeart, 300);
+
+// Navigation
+function goToPage2(){
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+function backToPage1(){
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page1").classList.add("active");
+}
+
+function goToPage3(){
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page3").classList.add("active");
+}
+
+function showNoText(){
+  document.getElementById("noText").style.opacity = "1";
+}
+
+// Gift logic (Page 3)
+let giftTaken = false;
+
+function claimGift(){
+  const text = document.getElementById("giftText");
+  const btn = document.getElementById("giftBtn");
+
+  if(!giftTaken){
+    // Muncul tulisan di atas tombol
+    text.innerText = "YEYY udahh jadii milikk kamuuu 💗";
+    
+    // Tombol berubah jadi Next
+    btn.innerText = "Next";
+    giftTaken = true;
+  } else {
+    // Klik kedua → ke Page 4
+    goToPage4();
+  }
+}
+
+function goToPage4(){
+  document.getElementById("page3").classList.remove("active");
+  document.getElementById("page4").classList.add("active");
+}
+
+function goToPage5(){
+  document.getElementById("page4").classList.remove("active");
+  document.getElementById("page5").classList.add("active");
+}
+
+function openEnvelope(){
+  const env = document.getElementById("envelope");
+  env.classList.add("open");
+}
+
+function goToPage6(event){
+  event.stopPropagation(); // biar tidak double klik ke amplop
+  document.getElementById("page5").classList.remove("active");
+  document.getElementById("page6").classList.add("active");
+}
+
+function restartAll(){
+  // balik ke page 1 dari awal
+  document.getElementById("page6").classList.remove("active");
+  document.getElementById("page1").classList.add("active");
+}
+
+function copyMessage(){
+  const text = document.getElementById("valentineMessage").innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    alert("Message copied 💖");
+  });
+}
+
+// ===== SAFE MUSIC FIX (ANTI NGERUSAK SEMUA JS) =====
+document.addEventListener("DOMContentLoaded", () => {
+  const music = document.getElementById("bgMusic");
+  if (!music) return; // kalau audio belum ada, skip biar ga error
+
+  music.volume = 0.4;
+
+  const startMusic = () => {
+    music.play().catch(() => {});
+  };
+
+  // interaksi user (wajib di HP)
+  document.addEventListener("click", startMusic, { once: true });
+  document.addEventListener("touchstart", startMusic, { once: true });
+});
+</script>
+
+</body>
+</html>
